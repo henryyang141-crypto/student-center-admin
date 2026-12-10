@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-25T09:27:42-05:00",
+  "updated": "2026-12-09T19:15:53-05:00",
   "specialDays": [
     {
       "date": "2026-11-03",
@@ -123,6 +123,16 @@
   ],
   "closures": [],
   "announcements": [
+    {
+      "id": "2026-12-09-idj3lw",
+      "date": "2026-12-09T19:15:48-05:00",
+      "level": "info",
+      "title": "Second State Lab Tuesday, Wednesday, and Thursday",
+      "titleZh": "第二次州实验：周二、周三和周四",
+      "body": "(Message From Ms Perez):\nHello, students and parents,\nThis is your reminder that Tuesday, Wednesday, and Thursday, December 8, 9, and 10, we have our second required NYS State Lab. Completion of the required state labs is necessary for eligibility to take the Biology Regents Exam in June, which is part of the NYS graduation requirements.\nAttendance on all three days is extremely important.\nStudents with previously communicated field trips or doctor’s appointments may make up the missed portion of the lab the following day.\nParents/guardians, if your child will be absent on any of these days and you have not already notified me, please message me privately on Jupiter so that we can arrange a makeup.\nStudents, please remember that we will be in Room 240 on all three days.\nThank you for your cooperation, and enjoy your evening!\nMs. Perez",
+      "bodyZh": "(来自克劳迪娅·佩雷斯老师的消息）：\n各位同学和家长：\n特此提醒大家，12月8日、9日和10日（周二、周三及周四）将进行第二次纽约州（NYS）规定的实验课程。完成这些规定实验是参加6月份“生物学州统考”（Biology Regents Exam）的必要条件，而该考试也是纽约州高中毕业要求的一部分。\n这三天务必全勤出席，这一点至关重要。\n若学生因之前已报备过的校外考察或就医预约而缺席，可在次日补做未完成的实验部分。\n各位家长/监护人：如果您的孩子在上述日期中任何一天无法出席，且尚未告知我，请通过Jupiter平台私信我，以便我们安排补做。\n同学们请注意，这三天我们都将在240教室上课。\n感谢大家的配合，祝大家度过愉快的夜晚！\nPerez老师",
+      "expires": "2026-12-10"
+    },
     {
       "id": "2026-11-25-pmxndu",
       "date": "2026-11-25T09:27:25-05:00",
