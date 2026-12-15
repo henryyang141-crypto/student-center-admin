@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T08:04:15-05:00",
+  "updated": "2026-12-15T08:10:09-05:00",
   "specialDays": [
     {
       "date": "2026-11-03",
@@ -123,6 +123,17 @@
   ],
   "closures": [],
   "announcements": [
+    {
+      "id": "2026-12-15-rn3qp0",
+      "date": "2026-12-15T08:10:08-05:00",
+      "level": "info",
+      "title": "Let's Finish 2026 Strong!",
+      "titleZh": "让我们以强劲的势头结束2026年！",
+      "body": "See To Do for grades and homework at Jupiter System\nGood morning, Bayside Students and Families,\nAs we approach the holiday break, let’s make every effort to finish 2026 strong!\nThe first marking period of Term 2 ends this Friday, December 18. Progress reports will be distributed on Wednesday, December 23, indicating a P (Passing) or F (Failing) in each class. Remember, this is a progress report. There is still time to improve your grades before the end of Term 2.\nStudents, a few important reminders:\n- Come to school every day and arrive to every class on time.\n- Check Jupiter regularly for your grades and missing assignments.\n- Speak with your teachers if you are struggling or need additional support.\n- Take advantage of tutoring in Room B8 and teacher office hours.\nTutoring and Office Hours Schedules attached\nParents and guardians, please take a few minutes this week to review Jupiter with your child and reach out to their teachers directly with any academic concerns.\nStudents, don’t wait for your progress report to ask for help. Your teachers, school counselors and administrators are here to support you.\nLet’s finish 2026 strong and head into the holiday break feeling good about the work we’ve done!",
+      "bodyZh": "在Jupiter系统查看“待办事项”（To Do）以了解成绩和作业情况\n各位 Bayside 的学生及家长，你们好！\n随着假期临近，让我们共同努力，为 2026 年画上一个圆满的句号！\n第二学期的第一个评分阶段将于本周五（12 月 18 日）结束。进度报告将于下周三（12 月 23 日）发放，其中会显示各门课程的成绩：P（及格）或 F（不及格）。请记住，这仅是一份进度报告；在第二学期结束前，你们仍有时间提升成绩。\n同学们，有几点重要提醒：\n- 坚持每天到校，并准时参加每一堂课。\n- 定期登录 Jupiter 系统，查看成绩及是否有未完成的作业。\n- 如果遇到困难或需要额外支持，请及时与老师沟通。\n- 充分利用 B8 教室提供的辅导服务以及老师的“办公时间”（答疑时间）。\n辅导及“办公时间”安排表请见附件。\n各位家长/监护人，请在本周抽出几分钟时间，与孩子一起查看 Jupiter 系统；若有任何关于学业的疑问，欢迎直接与任课老师联系。\n同学们，不必等到拿到进度报告才寻求帮助。你们的老师、学校辅导员以及管理人员随时准备为您提供支持。\n让我们共同努力，为 2026 年画上圆满的句号，带着对这段时间学习成果的满意，愉快地迎接假期！",
+      "expires": "2026-12-23",
+      "link": "www.baysidehighschool.org/apps/pages/?type=d&uREC_ID=590017&pREC_ID=1137691"
+    },
     {
       "id": "2026-12-15-zahd98",
       "date": "2026-12-15T08:04:13-05:00",
