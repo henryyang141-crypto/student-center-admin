@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-15T08:01:23-05:00",
+  "updated": "2026-12-15T08:04:15-05:00",
   "specialDays": [
     {
       "date": "2026-11-03",
@@ -123,6 +123,16 @@
   ],
   "closures": [],
   "announcements": [
+    {
+      "id": "2026-12-15-zahd98",
+      "date": "2026-12-15T08:04:13-05:00",
+      "level": "urgent",
+      "title": "Fire Drill 9:45",
+      "titleZh": "火警演练 9:45",
+      "body": "Fire Drill At 9:45",
+      "bodyZh": "火警演练将于9:45进行\n感谢配合！",
+      "expires": "2026-12-15"
+    },
     {
       "id": "2026-12-09-idj3lw",
       "date": "2026-12-09T19:15:48-05:00",
