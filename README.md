@@ -1,6 +1,6 @@
 # Student Center 控制台
 
-控制所有 Student Center App（原版、梁钧淘版、正式版）的校历：突发远程日、延迟开学、停课和通知。
+控制所有 Student Center App（原版、特别版、正式版）的校历：突发远程日、延迟开学、停课和通知。
 
 - 控制台：`https://henryyang141-crypto.github.io/student-center-admin/admin.html`
 - 公开校历：`https://henryyang141-crypto.github.io/student-center-admin/`
