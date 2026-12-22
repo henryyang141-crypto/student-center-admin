@@ -1,42 +1,48 @@
 #!/usr/bin/env python3
-"""Builds privacy/*.html: one privacy policy per Student Center edition.
+"""Builds privacy/*.html, one privacy policy per Student Center edition.
 
 Run from the repository root:  python3 scripts/build_privacy.py
 Edit the text here, not the generated pages.
 """
 from pathlib import Path
 
-UPDATED_ZH = "2026 年 11 月 23 日"
-UPDATED_EN = "November 23, 2026"
+UPDATED_ZH = "2026 年 12 月 22 日"
+UPDATED_EN = "December 22, 2026"
 CONTACT = "https://github.com/henryyang141-crypto/student-center-admin/issues"
 BASE = "https://henryyang141-crypto.github.io/student-center-admin/privacy/"
 
+# The pages name nobody and leave out bundle IDs. Keep the file names: installed apps open them.
 EDITIONS = {
     "original": dict(
-        zh="原版", en="Original edition", app="Student Center", bundle="com.henryyang.studentcenter",
+        zh="原版", en="Original edition", app="Student Center",
         dist_zh="开发者本人用 Xcode 直接安装到自己的 iPhone，不上架、不对外分发。",
-        dist_en="Installed by the developer on his own iPhone with Xcode. Not on the App Store and not distributed.",
-        who_zh="开发者本人（Henry）", who_en="the developer (Henry) himself",
-        builtin=True, jupiter="full", classroom="web+api", doe=False, testflight=False, appstore=False, campus=True, watch=True),
+        dist_en="Installed with Xcode on the developer’s own iPhone. Not on the App Store and not distributed.",
+        who_zh="开发者本人", who_en="the developer",
+        builtin=True, jupiter="full", classroom="web+api", doe=True, testflight=False, appstore=False, campus=True, watch=True, chat=True),
     "juntao": dict(
-        zh="梁钧淘特别版", en="Liang Juntao edition", app="Student Center 梁钧淘特别版", bundle="com.studentcenter.juntaoliang",
-        dist_zh="为梁钧淘个人定制，由开发者用 Xcode 安装到他的设备或模拟器，不上架、不对外分发。",
-        dist_en="Made for Liang Juntao personally and installed with Xcode on his device or a simulator. Not on the App Store and not distributed.",
-        who_zh="梁钧淘本人", who_en="Liang Juntao himself",
-        builtin=True, jupiter="full", classroom="web+api", doe=False, testflight=False, appstore=False, campus=True),
+        zh="特别版", en="Special edition", app="Student Center 特别版", settings="Student Center",
+        dist_zh="为一位同学个人定制，由开发者用 Xcode 安装到这位同学的设备或模拟器，不上架、不对外分发。",
+        dist_en="Made for one classmate and installed with Xcode on that classmate’s device or a simulator. Not on the App Store and not distributed.",
+        who_zh="一位同学", who_en="one classmate",
+        builtin=True, jupiter="full", classroom="web+api", doe=True, testflight=False, appstore=False, campus=True, chat=True),
     "appstore": dict(
-        zh="正式版（App Store 版）", en="App Store edition", app="Student Center", bundle="com.henryyang.studentcenter.formal",
+        zh="正式版（App Store 版）", en="App Store edition", app="Student Center",
         dist_zh="通过 Apple App Store 公开发布。为了符合 App Store 审核规则，这个版本对 Jupiter 和 Google Classroom 的功能做了限制（见下文）。",
         dist_en="Published on the Apple App Store. To follow App Store rules, this edition limits what it does with Jupiter and Google Classroom (see below).",
         who_zh="安装它的学生", who_en="the student who installs it",
         builtin=False, jupiter="manual", classroom="api", doe=True, testflight=False, appstore=True, campus=False),
     "testflight": dict(
-        zh="满血正式版（TestFlight 版）", en="Full edition (TestFlight)", app="SC 满血版", bundle="com.henryyang.studentcenter.full",
+        zh="满血正式版（TestFlight 版）", en="Full edition (TestFlight)", app="SC 满血版",
         dist_zh="只通过 Apple TestFlight 发给受邀的测试者，不在 App Store 上架。它在正式版的基础上恢复了 Jupiter 自动同步和 Google Classroom 网页登录，所以风险也更高，请完整阅读第 5–7 节。",
         dist_en="Shared only through Apple TestFlight with invited testers; it is not on the App Store. It adds back Jupiter auto-sync and Google Classroom web sign-in on top of the App Store edition, so it carries more risk. Please read sections 5–7 in full.",
         who_zh="受邀的测试者", who_en="invited testers",
-        builtin=False, jupiter="full", classroom="web+api", doe=True, testflight=True, appstore=False, campus=True),
+        builtin=False, jupiter="full", classroom="web+api", doe=True, testflight=True, appstore=False, campus=True, chat=True),
 }
+
+
+def name_zh(ed):
+    """The app's name, with the edition in brackets unless the name already says it."""
+    return ed["app"] if ed["zh"] in ed["app"] else f"{ed['app']}（{ed['zh']}）"
 
 
 def e(text):
@@ -71,7 +77,7 @@ def zh(ed):
       '</ol></div>')
 
     S('<h2 id="z1">1. 这个版本是什么</h2>')
-    S(f'<p>本政策只适用于 <b>{ed["app"]}</b>（{ed["zh"]}，Bundle ID <code>{ed["bundle"]}</code>）。{ed["dist_zh"]}</p>')
+    S(f'<p>本政策只适用于 <b>{name_zh(ed)}</b>。{ed["dist_zh"]}</p>')
     S('<p>Student Center 是一个学生自己开发的个人学习规划 App，<b>与纽约市公立学校（NYC DOE / NYCPS）、Bayside High School、Jupiter（Jupiter Ed）、Clever、Google 都没有任何关联</b>，也没有得到它们的认可或授权。其他版本有各自的隐私政策，见页面底部。</p>')
 
     S('<h2 id="z2">2. 简短版</h2>')
@@ -79,7 +85,7 @@ def zh(ed):
         "<b>开发者没有服务器，收不到你的任何个人信息。</b>你的资料、课表、成绩、作业都只保存在你自己的 iPhone 上。",
         "<b>没有广告、没有统计分析、没有追踪、不卖数据。</b>App 里没有任何第三方统计或广告 SDK。",
         "<b>密码在学校或 Google 自己的网页上输入。</b>App 的代码不读取、不保存你的密码。",
-        "App 会联网的地方只有：你选择连接的 Jupiter / Clever / NYCENET、Google、" + ("NYC DOE Student Documents、" if ed["doe"] else "") + "以及读取学校校历的 GitHub。详见第 4 节。",
+        "App 会联网的地方只有：你选择连接的 Jupiter / Clever / NYCENET、Google、" + ("NYC DOE Student Documents、" if ed["doe"] else "") + "" + ("你自己打开的同学聊天、" if ed.get("chat") else "") + "以及读取学校校历的 GitHub。详见第 4 节。",
         ("<b>这个版本会保存登录状态并在后台自动同步</b>，便利性最高，风险也最高。详见第 5、6 节。" if full else
          "<b>这个版本不会在后台访问 Jupiter，不会替你登录，不会保存密码。</b>"),
     ]))
@@ -87,7 +93,7 @@ def zh(ed):
     S('<h2 id="z3">3. 保存在你手机上的数据</h2>')
     rows = []
     if ed["builtin"]:
-        rows.append([f"姓名、学号、照片、课表等个人资料", f"这个版本为{ed['who_zh']}预先写在 App 里，也可以在 App 里修改", "显示学生卡、今天的课、实时活动和小组件", "App 内、钥匙串"])
+        rows.append([f"姓名、学号、照片、课表等个人资料", f"这个版本为{ed['who_zh']}预先写在 App 里。课表可以登录 NYC DOE 更新，也可以手动修改；学生证上的姓名、号码和照片不能改", "显示学生卡、今天的课、实时活动和小组件", "App 内、钥匙串"])
     else:
         rows.append(["姓名、学校、OSIS 号、条形码、照片", "你自己输入、扫描学生卡或从相册选择", "显示学生卡、个性化界面", "App 内、钥匙串"])
         rows.append(["课表（课程、老师、教室）", "你自己输入，或导入 Program Card PDF / 照片", "今天的课、实时活动、小组件、上课提醒", "App 内、钥匙串"])
@@ -102,6 +108,8 @@ def zh(ed):
             rows.append(["Google 的登录 Cookie", "你在 Classroom 网页登录后由 App 复制一份", "自动读取 Classroom 作业", "钥匙串（仅本机，首次解锁后可读）"])
     if "api" in ed["classroom"]:
         rows.append(["Google 授权令牌（只读）", "你在 Google 授权页同意后获得", "通过 Google 官方接口读取 Classroom", "钥匙串"])
+    if ed.get("chat"):
+        rows.append(["聊天昵称", "你在聊天页自己填写", "同一个房间里的人看到的名字", "App 的网页数据目录"])
     rows += [
         ["网站数据（Cookie、缓存）", "App 内浏览器（Apple WebKit）像 Safari 一样自动保存", "网站记住你的登录", "App 的网页数据目录"],
         ["学校校历缓存", "从 GitHub 下载", "特殊课表日、停课、学校通知", "钥匙串（与小组件共享）"],
@@ -121,12 +129,26 @@ def zh(ed):
          "Google 会看到你的账号和 IP。" + ("网页登录模式也会以“Mac 上的 Safari”身份访问。" if web else "")],
     ]
     if ed["doe"]:
-        rows.append(["NYC DOE Student Documents", "只在你选择导入 Program Card 时", "在私密的 App 内浏览器中打开，关闭后登录状态结束；App 只在本机读取你打开的 PDF。"])
+        rows.append(["NYC DOE Student Documents", "只在你选择导入或更新课表时（新学期开始、隔了 90 天，或 Jupiter 里的老师、教室和课表不一样时，App 会提醒你更新）", "在私密的 App 内浏览器中打开，关闭后登录状态结束；App 只在本机读取你打开的 PDF。"])
+    if ed.get("chat"):
+        rows.append(["同学聊天（Cloudflare、jsDelivr 和几个公共中转服务器）", "只在你打开“聊天”以后", "加载聊天网页，并让中转服务器转发加密后的消息。它们会看到你的 IP 地址，看不到聊天内容。见下面 4.1。"])
     if ed["testflight"]:
         rows.append(["Apple TestFlight", "安装和使用测试版时", "见第 11 节。"])
     if ed["appstore"]:
         rows.append(["Apple App Store", "下载和更新时", "由 Apple 处理，受 Apple 隐私政策约束。如果你在 iPhone 设置里选择“与 App 开发者共享”，开发者可能看到匿名的崩溃报告和使用统计。"])
     S(table(["网站", "什么时候", "会发生什么"], rows))
+    S('<p>“应用”页里的链接和作业标题会打开对应的网站或 App（例如 Gmail、Google Classroom），打开以后按它们自己的隐私政策处理。</p>')
+    if ed.get("chat"):
+        S('<h3 id="z4c">4.1 同学聊天（你主动使用时）</h3>')
+        S(ul([
+            "<b>聊天是一个网页。</b>它放在 Cloudflare 上，还会从 jsDelivr 下载一个聊天组件。和打开任何网站一样，这两家会看到你的 IP 地址和浏览器类型。",
+            "<b>消息怎么传。</b>你的昵称、消息、表情、照片和文件先在手机上用房间码加密，再由公共的 Nostr 中转服务器转给同一个房间的人。这些服务器由别人运营，不是开发者的。它们会看到你的 IP 地址、发送时间、消息大小和一串由房间码算出来的标记，看不到内容。",
+            "<b>中转服务器应该不保存消息。</b>消息用“临时消息”的方式发送，按规则只转发、不保存；但服务器是别人的，开发者没法保证。",
+            "<b>谁能看到。</b>知道 6 位房间码的人都能进来，看到他们进来以后的消息，也能截图或保存文件。房间码请当面告诉同学。",
+            "<b>会留下什么。</b>手机只记住你的昵称。聊天记录不保存，离开房间或关掉 App 就没了。App 不会把你的姓名、学号、课表或成绩交给聊天网页，别人只看到你自己填的昵称和你发的内容。",
+            "<b>通知。</b>新消息通知由手机本地发出，会显示对方的昵称和消息内容。关掉聊天页面后你仍在房间里，点“离开”或关掉 App 才会退出。",
+            "<b>没有人审核聊天。</b>被人骚扰时可以屏蔽对方（只在你的手机上生效，对方重新进房间后要再屏蔽一次），并告诉老师或家长。不要发密码、学号、成绩、住址或别人的照片。",
+        ]))
 
     # ---------------- Jupiter
     S('<h2 id="z5">5. Jupiter 成绩：怎么运作，有哪些风险</h2>')
@@ -172,7 +194,8 @@ def zh(ed):
         S(ul([
             "你在 Google 自己的登录页登录 classroom.google.com。App 把 Google 的登录 Cookie 复制一份存进钥匙串。",
             "之后 App 在看不见的内置浏览器里打开 Classroom 的“待办”页面（已分配、缺交、已上交 3 个页面），读取作业标题、课程、截止时间和链接。打开 App（距离上次至少 10 分钟）、下拉刷新时会自动读取。",
-            "只读，不会提交、修改或删除 Classroom 里的任何内容。",
+            "同步只读取，不会提交、修改或删除 Classroom 里的任何内容。只有你在“批量提交”里自己选好并确认的作业，App 才会提交（见下面 6.1）。",
+            "大约每 3 小时，App 还会打开各班的信息流，读老师发的公告，找出提到测验或考试的内容，用来在手机上提醒你。公告文字只在手机上分析，不会保存原文或上传。",
         ]))
         S('<p><b>网页登录的风险：</b></p>')
         S(ul([
@@ -180,7 +203,18 @@ def zh(ed):
             "<b>学校的 Google Workspace 管理员可以看到登录记录。</b>记录里会显示“Mac 上的 Safari”。学校可能禁止或调查这类登录。",
             "<b>登录 Cookie 存在手机里</b>，风险和第 5 节一样：能打开你手机和 App 的人能看到你的作业，App 内浏览器也带着你的 Google 登录。",
             "<b>截止时间是推算的。</b>Classroom 网页不显示年份，App 会按今天的日期推算，可能差一年或差几个小时。",
+            "<b>考试提醒是猜出来的。</b>App 按公告里的词（quiz、test、exam、考试等）和日期推测，可能漏掉、认错或日期不对。考试时间请以老师和 Classroom 为准。",
             "Google 改网页后读取可能失败或漏掉作业。",
+        ]))
+        S('<h3 id="z6t">6.1 批量提交作业（你主动使用时）</h3>')
+        S('<p>在“作业”页右上角的 ••• 里点“批量提交”，勾选作业并再次确认后，App 会在看不见的内置浏览器里逐个打开每项作业的 Classroom 页面，点“提交”或“标记为已完成”，再点 Google 确认框里的同一个按钮。第一次使用前会单独显示这些风险，你同意后才能使用；每一批提交前还会再问一次。</p>')
+        S(ul([
+            "<b>这是真的提交。</b>效果和你自己在 Classroom 点“提交”完全一样：老师会看到你的提交和时间，过了截止时间会标为迟交。",
+            "<b>App 不看你的作业内容。</b>它不会上传、检查或修改附件，也不会帮你完成测验、表单或 Edpuzzle。没做完的作业一样会被交上去。",
+            "<b>可以撤回，但不保证没有影响。</b>交错了可以在 Classroom 的作业页点“撤回提交”，但老师可能已经看到或已经评分。",
+            "<b>自动操作的风险。</b>这不是 Google 提供的功能，Google 的服务条款不允许非官方的自动化访问；学校可能禁止。Google 改版可能导致点错按钮、提交失败或显示不准，所以每次结束后请在 Classroom 核对。",
+            "<b>限制：</b>一次最多 15 项，每项之间会停顿，避免短时间内大量操作；遇到登录过期会立即停止。",
+            "<b>责任：</b>交哪些作业由你决定。因此产生的成绩、迟交、学术诚信等后果由你自己承担，开发者不负责。",
         ]))
         S('<h3>方式 B：Google 授权</h3>')
     S(ul([
@@ -203,8 +237,8 @@ def zh(ed):
 
     S('<h2 id="z8">8. 通知、锁屏和共享设备</h2>')
     S(ul([
-        "通知全部由手机本地发出，不经过任何服务器。" + ("新成绩通知会显示课程、作业和分数，" if full else "") + "学校通知（远程日、停课等）来自 GitHub 上的公开校历。",
-        ("锁屏上的通知可能被旁人看到。不想让别人看到分数，可以在 iPhone“设置 › 通知 › " + ed["app"] + " › 显示预览”里选“解锁时”或“从不”。" if full else "学校通知会显示在锁屏上；可以在 iPhone 的通知设置里关闭预览。"),
+        "通知全部由手机本地发出，没有推送服务器。" + ("新成绩通知会显示课程、作业和分数，" if full else "") + ("聊天通知会显示昵称和消息内容，" if ed.get("chat") else "") + "学校通知（远程日、停课等）来自 GitHub 上的公开校历。",
+        ("锁屏上的通知可能被旁人看到。不想让别人看到分数，可以在 iPhone“设置 › 通知 › " + ed.get("settings", ed["app"]) + " › 显示预览”里选“解锁时”或“从不”。" if full else "学校通知会显示在锁屏上；可以在 iPhone 的通知设置里关闭预览。"),
         "实时活动和小组件会在锁屏/主屏显示今天的课程和作业。",
         "不要在借来的、共用的或学校的设备上使用这个 App 连接你的账号。",
     ]))
@@ -220,12 +254,12 @@ def zh(ed):
     ] if ed["campus"] else []) + ([
         "<b>Apple Watch：</b>手表 App 从配对的 iPhone 收到一份数据：未来几天的课表、学生证（姓名、OSIS、条形码和照片）、待办作业、最新一个季度的成绩、学校通知和不含照片的教室地图。数据通过 Apple 的 WatchConnectivity 直接从 iPhone 传到手表，不经过任何服务器，存在手表上，方便离开 iPhone 时使用。上下课提醒由手表在本地按课表安排。表盘上的复杂功能会显示当前或下一节课和教室，旁人可能看到。在手表上标记完成的作业会传回 iPhone。删除手表 App 或解除配对会清除手表上的数据。",
     ] if ed.get("watch") else []) + [
-        "相机和相册只在你主动扫描学生卡、课表或选择照片时使用，图片只在本机识别。",
+        "相机和相册只在你主动扫描学生卡、课表或选择照片时使用，图片只在本机识别。你选的头像只存在手机里，不会改变学生证上的照片。",
         "作业优先级的 AI 评分使用 Apple 的本机模型（如果设备支持）或简单规则，不发送到任何服务器。",
     ]))
 
     S('<h2 id="z10">10. 未成年人</h2>')
-    S('<p>Student Center 为高中生设计，不面向 13 岁以下儿童。App 不收集任何人的个人信息。如果你未满 18 岁，建议在家长或监护人知情的情况下连接学校账号，并一起阅读第 5–7 节的风险。</p>')
+    S('<p>Student Center 为高中生设计，不面向 13 岁以下儿童。App 不收集任何人的个人信息。如果你未满 18 岁，建议在家长或监护人知情的情况下连接学校账号' + ('、使用聊天，并一起阅读第 4–7 节。' if ed.get("chat") else '，并一起阅读第 5–7 节的风险。') + '</p>')
 
     if ed["testflight"]:
         S('<h2 id="z11">11. TestFlight 测试版说明</h2>')
@@ -246,12 +280,24 @@ def zh(ed):
         steps.append("在“作业” › Classroom 里点“退出网页登录”：删除 Google 网站数据和钥匙串里的 Google Cookie（已导入的作业会保留，可以手动删除）。")
     if "api" in ed["classroom"]:
         steps.append("在“作业” › Classroom 里“移除本机授权”，并可在 myaccount.google.com/permissions 撤销。")
+    if ed.get("chat"):
+        steps.append("聊天只在手机上留下你的昵称：可以在聊天页改掉，删除 App 时会一起删除。")
     steps.append("其他资料可以在 App 内逐项编辑或删除。")
     steps.append("<b>先做完上面几步再删除 App。</b>iOS 有时会在删除 App 后继续保留钥匙串里的内容，所以登录状态最好在 App 内先清除。")
     S("<ol>" + "".join(f"<li>{s}</li>" for s in steps) + "</ol>")
     n += 1
     S(f'<h2 id="z{n}">{n}. 免责声明</h2>')
-    S('<p>App 按“现状”提供，不保证读取到的成绩、作业、课表和校历完整、准确或及时，也不保证与 Jupiter、Clever、NYCENET、Google 的连接一直可用。因使用 App 连接学校或 Google 账号产生的后果（包括账号受限、违反学校规定等）由使用者自行承担。所有成绩、截止时间、毕业要求请以学校和官方系统为准。</p>')
+    S('<p>App 按“现状”提供。下面分开说明开发者不负责的地方：</p>')
+    S(ul([
+        "<b>数据准确性：</b>不保证读取或计算出的成绩、GPA、Drop 模拟、“下次要考多少”、作业、考试提醒、课表和校历完整、准确或及时。所有成绩、截止时间、考试和毕业要求请以学校和官方系统为准。",
+        "<b>账号和学校规定：</b>因使用 App 连接学校或 Google 账号产生的后果（包括账号受限、需要重新验证、违反学校规定等）由使用者自行承担。",
+    ] + ([
+        "<b>提交作业：</b>用“批量提交”交上去的作业，和你自己提交的效果一样。交了哪些、交得对不对、是否迟交，以及由此影响的成绩和学术诚信，都由你自己负责（见 6.1）。",
+    ] if web else []) + ([
+        "<b>聊天：</b>聊天内容由发送的人自己负责。开发者看不到，也不审核（见 4.1）。",
+    ] if ed.get("chat") else []) + [
+        "<b>第三方服务：</b>不保证与 Jupiter、Clever、NYCENET、Google" + (" 和聊天中转服务器" if ed.get("chat") else " ") + "的连接一直可用；这些服务改版或限制访问时，相关功能可能失效。",
+    ]))
     n += 1
     S(f'<h2 id="z{n}">{n}. 政策变更和联系方式</h2>')
     S(f'<p>如果本政策有变化，新版本会发布在这个网址并更新日期；重大变化会在 App 内或校历通知中提示。有问题请在 <a href="{CONTACT}">GitHub Issues</a> 留言（不要在留言里写你的密码、学号或成绩）。</p>')
@@ -274,21 +320,21 @@ def en(ed):
       '<li><b>The official systems are the source of truth.</b> Grades, GPA and due dates in the app are read from web pages and calculated, and can be incomplete, out of date or wrong. Check anything important on Jupiter, Google Classroom or with your teacher.</li>'
       '</ol></div>')
     S('<h2 id="e1">1. Which app this covers</h2>')
-    S(f'<p>This policy covers only <b>{ed["app"]}</b> ({ed["en"]}, bundle ID <code>{ed["bundle"]}</code>). {ed["dist_en"]}</p>')
+    S(f'<p>This policy covers only <b>{ed["app"]}</b> ({ed["en"]}). {ed["dist_en"]}</p>')
     S('<p>Student Center is a personal school planner built by a student. It is <b>not affiliated with, endorsed by, or authorized by</b> NYC Public Schools (NYC DOE), Bayside High School, Jupiter (Jupiter Ed), Clever or Google. Other editions have their own policies, linked at the bottom of this page.</p>')
     S('<h2 id="e2">2. The short version</h2>')
     S(ul([
         "<b>The developer runs no server and receives none of your information.</b> Your profile, schedule, grades and assignments stay on your iPhone.",
         "<b>No ads, no analytics, no tracking, no selling data.</b> The app contains no third-party analytics or ad SDKs.",
         "<b>You type passwords on your school’s or Google’s own pages.</b> The app’s code doesn’t read or store them.",
-        "The app only talks to the services you connect (Jupiter / Clever / NYCENET, Google" + (", NYC DOE Student Documents" if ed["doe"] else "") + ") and GitHub for the school calendar. See section 4.",
+        "The app only talks to the services you connect (Jupiter / Clever / NYCENET, Google" + (", NYC DOE Student Documents" if ed["doe"] else "") + ")" + (", the classmate chat when you open it," if ed.get("chat") else "") + " and GitHub for the school calendar. See section 4.",
         ("<b>This edition keeps your sign-ins and syncs in the background.</b> It is the most convenient and the most risky. See sections 5 and 6." if full else
          "<b>This edition never visits Jupiter in the background, never signs in for you, and never stores your password.</b>"),
     ]))
     S('<h2 id="e3">3. Data stored on your iPhone</h2>')
     rows = []
     if ed["builtin"]:
-        rows.append(["Name, ID number, photo, schedule", f"Built into this edition for {ed['who_en']}; editable in the app", "Student card, today’s classes, Live Activity, widgets", "App storage, Keychain"])
+        rows.append(["Name, ID number, photo, schedule", f"Built into this edition for {ed['who_en']}. The schedule can be updated from NYC DOE or edited; the name, numbers and photo on the student ID can't be changed", "Student card, today’s classes, Live Activity, widgets", "App storage, Keychain"])
     else:
         rows.append(["Name, school, OSIS number, barcode, photo", "You type, scan your ID, or pick a photo", "Student card, personalization", "App storage, Keychain"])
         rows.append(["Class schedule", "You type it, or import a Program Card PDF / photo", "Today’s classes, Live Activity, widgets, reminders", "App storage, Keychain"])
@@ -303,6 +349,8 @@ def en(ed):
             rows.append(["Google sign-in cookies", "Copied by the app after you sign in to Classroom on the web", "Automatic Classroom reads", "Keychain (this device only, readable after first unlock)"])
     if "api" in ed["classroom"]:
         rows.append(["Google authorization token (read-only)", "Granted by you on Google’s consent page", "Reading Classroom through Google’s official API", "Keychain"])
+    if ed.get("chat"):
+        rows.append(["Chat nickname", "You type it on the chat page", "The name people in the same room see", "App’s web data folder"])
     rows += [
         ["Website data (cookies, cache)", "Kept by the in-app browser (Apple WebKit), like Safari", "Sites remember your sign-in", "App’s web data folder"],
         ["School calendar cache", "Downloaded from GitHub", "Special bell days, closures, school notices", "Keychain (shared with widgets)"],
@@ -321,12 +369,26 @@ def en(ed):
          "Google sees your account and IP." + (" Web sign-in mode also identifies as Safari on a Mac." if web else "")],
     ]
     if ed["doe"]:
-        rows.append(["NYC DOE Student Documents", "Only when you choose to import your Program Card", "Opens in a private in-app browser whose session ends when closed; the app reads the PDF you open on the device."])
+        rows.append(["NYC DOE Student Documents", "Only when you choose to import or update your schedule (the app reminds you when a semester starts, after 90 days, or when Jupiter shows a different teacher or room than your schedule)", "Opens in a private in-app browser whose session ends when closed; the app reads the PDF you open on the device."])
+    if ed.get("chat"):
+        rows.append(["Classmate chat (Cloudflare, jsDelivr and several public relay servers)", "Only after you open Chat", "Loads the chat page and has the relays pass encrypted messages along. They see your IP address, not what you write. See 4.1 below."])
     if ed["testflight"]:
         rows.append(["Apple TestFlight", "Installing and using the beta", "See section 11."])
     if ed["appstore"]:
         rows.append(["Apple App Store", "Download and updates", "Handled by Apple under Apple’s privacy policy. If you turn on “Share with App Developers” in iPhone Settings, the developer may see anonymous crash reports and usage statistics."])
     S(table(["Service", "When", "What happens"], rows))
+    S('<p>Links on the Apps page and assignment titles open the matching website or app (for example Gmail or Google Classroom), which then follows its own privacy policy.</p>')
+    if ed.get("chat"):
+        S('<h3 id="e4c">4.1 Classmate chat (only when you use it)</h3>')
+        S(ul([
+            "<b>The chat is a web page.</b> It is hosted by Cloudflare and downloads a chat component from jsDelivr. Like any website, both see your IP address and browser type.",
+            "<b>How messages travel.</b> Your nickname, messages, reactions, photos and files are encrypted on the phone with the room code, then passed to people in the same room by public Nostr relay servers. Other people run those servers, not the developer. They see your IP address, the time, the message size and a tag worked out from the room code, but not the content.",
+            "<b>Relays aren’t supposed to keep messages.</b> Messages are sent as “ephemeral”, which relays are meant to pass on without storing. The servers belong to others, so the developer can’t guarantee it.",
+            "<b>Who can read it.</b> Anyone who knows the 6-character room code can join, see what is sent after they join, and take screenshots or save files. Share the code in person.",
+            "<b>What is kept.</b> The phone remembers only your nickname. Chat history isn’t saved and is gone when you leave the room or close the app. The app doesn’t give the chat page your name, ID number, schedule or grades; others see only the nickname you type and what you send.",
+            "<b>Notifications.</b> New-message notifications are created on the phone and show the sender’s nickname and the message. You stay in the room after closing the chat screen; tap Leave or close the app to exit.",
+            "<b>Nobody moderates the chat.</b> If someone bothers you, you can block them (only on your phone, and again if they rejoin) and tell a teacher or parent. Don’t send passwords, ID numbers, grades, addresses or other people’s photos.",
+        ]))
 
     S('<h2 id="e5">5. Jupiter grades: how it works and the risks</h2>')
     S('<h3>What this edition does</h3>')
@@ -369,7 +431,8 @@ def en(ed):
         S(ul([
             "You sign in to classroom.google.com on Google’s own page. The app copies Google’s sign-in cookies into the Keychain.",
             "The app then opens Classroom’s To-do pages (Assigned, Missing, Done) in a hidden in-app browser and reads assignment titles, classes, due dates and links: when the app opens (at least 10 minutes after the last read) and on pull-to-refresh.",
-            "Read-only: it never turns in, edits or deletes anything in Classroom.",
+            "Syncing is read-only: it never turns in, edits or deletes anything in Classroom. The app turns work in only when you pick it and confirm in Turn in (see 6.1 below).",
+            "About every 3 hours the app also opens each class stream to read teachers' announcements and find ones that mention a quiz or test, so it can remind you. The text is analyzed on the phone only; it isn't kept or uploaded.",
         ]))
         S('<p><b>Risks of web sign-in:</b></p>')
         S(ul([
@@ -377,7 +440,18 @@ def en(ed):
             "<b>Your school’s Google Workspace admin can see sign-in records,</b> which will show Safari on a Mac. Your school may block or look into these sign-ins.",
             "<b>Sign-in cookies live on the phone,</b> with the same risks as section 5: anyone who can open your phone and the app can see your work, and the in-app browser carries your Google sign-in.",
             "<b>Due dates are inferred.</b> Classroom’s pages don’t show the year, so the app guesses from today’s date and can be off by a year or a few hours.",
+            "<b>Test reminders are guesses.</b> The app looks for words like quiz, test or exam and a date, so it can miss a test, flag something that isn't one, or get the day wrong. Your teacher and Classroom have the real dates.",
             "If Google changes its pages, reading may fail or miss assignments.",
+        ]))
+        S('<h3 id="e6t">6.1 Turning in work (only when you use it)</h3>')
+        S('<p>In Homework, open the ••• menu, tap “Turn In”, pick the work and confirm. The app then opens each assignment’s Classroom page in a hidden in-app browser, taps “Turn in” or “Mark as done”, and taps the same button in Google’s confirmation box. The first time, these risks are shown on their own and you must agree before using it; every batch asks again.</p>')
+        S(ul([
+            "<b>It really turns work in.</b> It is exactly like tapping Turn in on Classroom yourself: your teacher sees the submission and its time, and past-due work is marked late.",
+            "<b>The app doesn’t look at your work.</b> It doesn’t upload, check or change attachments, and it doesn’t complete quizzes, forms or Edpuzzle for you. Unfinished work gets turned in too.",
+            "<b>You can undo it, but not its effects.</b> If something goes in by mistake, open it on Classroom and tap Unsubmit, but your teacher may already have seen or graded it.",
+            "<b>Automation risks.</b> This isn’t a Google feature, Google’s Terms of Service don’t allow unofficial automated access, and your school may forbid it. A Google redesign can make it tap the wrong thing, fail, or report the wrong result, so check Classroom after every batch.",
+            "<b>Limits:</b> at most 15 at a time, with a pause between each, and it stops right away if the sign-in has expired.",
+            "<b>Responsibility:</b> you choose what is turned in. You are responsible for the results, including grades, late work and academic integrity; the developer is not.",
         ]))
         S('<h3>Option B: Google authorization</h3>')
     S(ul([
@@ -397,8 +471,8 @@ def en(ed):
     ]))
     S('<h2 id="e8">8. Notifications, Lock Screen and shared devices</h2>')
     S(ul([
-        "All notifications are created on the phone; no server is involved. " + ("New-grade notifications show the class, assignment and score. " if full else "") + "School notices (remote days, closures) come from the public calendar on GitHub.",
-        ("Lock Screen notifications can be seen by people near you. To hide scores, set iPhone Settings › Notifications › " + ed["app"] + " › Show Previews to “When Unlocked” or “Never”." if full else "School notices can appear on the Lock Screen; you can turn previews off in iPhone notification settings."),
+        "All notifications are created on the phone; there is no push server. " + ("New-grade notifications show the class, assignment and score. " if full else "") + ("Chat notifications show the nickname and message. " if ed.get("chat") else "") + "School notices (remote days, closures) come from the public calendar on GitHub.",
+        ("Lock Screen notifications can be seen by people near you. To hide scores, set iPhone Settings › Notifications › " + ed.get("settings", ed["app"]) + " › Show Previews to “When Unlocked” or “Never”." if full else "School notices can appear on the Lock Screen; you can turn previews off in iPhone notification settings."),
         "The Live Activity and widgets show today’s classes and assignments on the Lock Screen and Home Screen.",
         "Don’t connect your accounts in this app on a borrowed, shared or school device.",
     ]))
@@ -413,11 +487,11 @@ def en(ed):
     ] if ed["campus"] else []) + ([
         "<b>Apple Watch:</b> the watch app receives a copy of data from the paired iPhone: the next few days' timetable, the student ID (name, OSIS, barcode and photo), assignments to do, the newest quarter's grades, school notices and the classroom map without photos. It goes straight from iPhone to watch over Apple's WatchConnectivity, through no server, and stays on the watch so it works away from the iPhone. Class reminders are scheduled locally on the watch from the timetable. The watch-face complication shows your current or next class and room, which people near you may see. Assignments marked done on the watch are sent back to the iPhone. Deleting the watch app or unpairing the watch removes the data on it.",
     ] if ed.get("watch") else []) + [
-        "The camera and Photos are used only when you choose to scan an ID or schedule or pick a photo, and images are processed on the device.",
+        "The camera and Photos are used only when you choose to scan an ID or schedule or pick a photo, and images are processed on the device. A picture you choose for yourself stays on the phone and never changes the photo on your student ID.",
         "Assignment priority ratings use Apple’s on-device model (when available) or simple rules. Nothing is sent to a server.",
     ]))
     S('<h2 id="e10">10. Minors</h2>')
-    S('<p>Student Center is designed for high school students and is not directed to children under 13. It collects no personal information from anyone. If you are under 18, we suggest connecting school accounts with a parent or guardian aware, and reading sections 5–7 together.</p>')
+    S('<p>Student Center is designed for high school students and is not directed to children under 13. It collects no personal information from anyone. If you are under 18, we suggest connecting school accounts' + (' and using the chat' if ed.get("chat") else '') + ' with a parent or guardian aware, and reading sections ' + ('4–7' if ed.get("chat") else '5–7') + ' together.</p>')
     if ed["testflight"]:
         S('<h2 id="e11">11. About TestFlight</h2>')
         S(ul([
@@ -435,12 +509,24 @@ def en(ed):
         steps.append("In Assignments › Classroom, tap “Sign out of web sync”: removes Google website data and the Google cookies in the Keychain (imported assignments stay; delete them yourself if you want).")
     if "api" in ed["classroom"]:
         steps.append("In Assignments › Classroom, tap “Remove local authorization”, and optionally revoke at myaccount.google.com/permissions.")
+    if ed.get("chat"):
+        steps.append("Chat leaves only your nickname on the phone: change it on the chat page, or delete the app to remove it.")
     steps.append("Edit or delete anything else in the app.")
     steps.append("<b>Do the steps above before deleting the app.</b> iOS can keep Keychain items after an app is deleted, so clear sign-ins inside the app first.")
     S("<ol>" + "".join(f"<li>{s}</li>" for s in steps) + "</ol>")
     n += 1
     S(f'<h2 id="e{n}">{n}. Disclaimer</h2>')
-    S('<p>The app is provided “as is”. It doesn’t guarantee that grades, assignments, schedules or calendar data are complete, accurate or current, or that connections to Jupiter, Clever, NYCENET or Google keep working. You are responsible for the consequences of connecting school or Google accounts through the app, including account restrictions or school-policy issues. Rely on your school and the official systems for grades, deadlines and graduation requirements.</p>')
+    S('<p>The app is provided “as is”. What the developer is not responsible for, part by part:</p>')
+    S(ul([
+        "<b>Accuracy:</b> grades, GPA, the drop simulator, “what you need next”, assignments, test reminders, schedules and calendar data may be incomplete, wrong or out of date. Rely on your school and the official systems for grades, deadlines, tests and graduation requirements.",
+        "<b>Accounts and school rules:</b> you are responsible for the consequences of connecting school or Google accounts through the app, including account restrictions, extra verification or school-policy issues.",
+    ] + ([
+        "<b>Turning in work:</b> work turned in with Turn in counts the same as if you had turned it in yourself. What was turned in, whether it was right or late, and any effect on grades or academic integrity are your responsibility (see 6.1).",
+    ] if web else []) + ([
+        "<b>Chat:</b> the person who sends something in the chat is responsible for it. The developer can’t see it and doesn’t moderate it (see 4.1).",
+    ] if ed.get("chat") else []) + [
+        "<b>Third-party services:</b> connections to Jupiter, Clever, NYCENET" + (", Google and the chat relays" if ed.get("chat") else " and Google") + " may stop working when those services change or limit access.",
+    ]))
     n += 1
     S(f'<h2 id="e{n}">{n}. Changes and contact</h2>')
     S(f'<p>If this policy changes, the new version is posted at this address with a new date; important changes are announced in the app or the calendar notices. Questions: open an issue on <a href="{CONTACT}">GitHub Issues</a> (never include your password, ID number or grades).</p>')
@@ -492,14 +578,14 @@ def page(slug, ed):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{ed['app']} 隐私政策</title>
-<meta name="description" content="{ed['app']}（{ed['zh']}）隐私政策与 Jupiter / Google Classroom 风险说明">
+<meta name="description" content="{name_zh(ed)}隐私政策与 Jupiter / Google Classroom 风险说明">
 <style>{CSS}</style>
 </head>
 <body>
 <main>
 <p class="eyebrow">Student Center · {ed['zh']}</p>
 <h1>隐私政策与风险说明</h1>
-<p class="meta">{ed['app']} · <code>{ed['bundle']}</code><br>更新日期：{UPDATED_ZH} · Last updated {UPDATED_EN}</p>
+<p class="meta">{ed['app']}<br>更新日期：{UPDATED_ZH} · Last updated {UPDATED_EN}</p>
 <nav class="lang"><a href="#zh">中文</a><a href="#en">English</a><a href="#z5">Jupiter 风险</a><a href="#z6">Classroom 风险</a><a href="#z7">不要反复点读取</a></nav>
 <section id="zh">
 {zh(ed)}
@@ -522,11 +608,12 @@ def index():
         ["分发方式<br><small>Distribution</small>", "Xcode 自装<br>Personal install", "Xcode 自装<br>Personal install", "App Store", "TestFlight"],
         ["Jupiter", "自动同步 + 后台 + 保存登录<br>Auto, background, saved sign-in", "自动同步 + 后台 + 保存登录<br>Auto, background, saved sign-in", "手动读取；打开成绩页时更新<br>Manual; updates on open", "自动同步 + 后台 + 保存登录<br>Auto, background, saved sign-in"],
         ["Google Classroom", "网页登录 + Google 授权<br>Web sign-in + API", "网页登录 + Google 授权<br>Web sign-in + API", "仅 Google 授权<br>API only", "网页登录 + Google 授权<br>Web sign-in + API"],
+        ["同学聊天<br><small>Classmate chat</small>", "有 · Yes", "有 · Yes", "没有 · No", "有 · Yes"],
         ["后台访问学校网站<br><small>Background school access</small>", "会 · Yes", "会 · Yes", "不会 · No", "会 · Yes"],
         ["复制保存登录 Cookie<br><small>Copies sign-in cookies</small>", "会 · Yes", "会 · Yes", "不会 · No", "会 · Yes"],
         ["风险等级<br><small>Risk</small>", "高 · Higher", "高 · Higher", "较低 · Lower", "高 · Higher"],
     ]
-    head = ["", '<a href="original.html">原版</a>', '<a href="juntao.html">梁钧淘特别版</a>', '<a href="appstore.html">正式版</a>', '<a href="testflight.html">满血正式版</a>']
+    head = ["", '<a href="original.html">原版</a>', '<a href="juntao.html">特别版</a>', '<a href="appstore.html">正式版</a>', '<a href="testflight.html">满血正式版</a>']
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -546,7 +633,7 @@ def index():
 {table(head, rows)}
 <ul>
 <li><a href="original.html">原版 · Original edition</a></li>
-<li><a href="juntao.html">梁钧淘特别版 · Liang Juntao edition</a></li>
+<li><a href="juntao.html">特别版 · Special edition</a></li>
 <li><a href="appstore.html">正式版（App Store）· App Store edition</a></li>
 <li><a href="testflight.html">满血正式版（TestFlight）· Full edition (TestFlight)</a></li>
 </ul>
